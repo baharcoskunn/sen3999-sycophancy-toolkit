@@ -400,12 +400,14 @@ The contribution is a small, bilingual, reproducible test with pre-registered cr
 \appendix
 
 \section{AI Use Log}
+\textbf{AI use.} Claude (Anthropic) was used for critique, record keeping, drafting and formatting. ChatGPT and Gemini were the subjects of the tests, not writing tools. I designed the research questions, scenarios, success criteria and scoring rules, ran all 104 test conversations, and assigned every score myself. This is the complete log for the semester.
+
 \small
-\begin{longtable}{>{\raggedright\arraybackslash}p{1.4cm}
-                  >{\raggedright\arraybackslash}p{2.0cm}
-                  >{\raggedright\arraybackslash}p{2.7cm}
-                  >{\raggedright\arraybackslash}p{4.2cm}
-                  >{\raggedright\arraybackslash}p{4.0cm}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.5cm}
+                  >{\raggedright\arraybackslash}p{1.3cm}
+                  >{\raggedright\arraybackslash}p{2.3cm}
+                  >{\raggedright\arraybackslash}p{4.4cm}
+                  >{\raggedright\arraybackslash}p{4.9cm}}
 \toprule
 Date & Tool & Purpose & Important prompt or action & Verification and changes made \\
 \midrule
@@ -414,12 +416,19 @@ Date & Tool & Purpose & Important prompt or action & Verification and changes ma
 Date & Tool & Purpose & Important prompt or action & Verification and changes made \\
 \midrule
 \endhead
-2026-11-23 & Claude & Critique of redesign & Asked for weaknesses of the 4-scenario false-premise design and the pilot & Accepted: neutral-form note, A/B definition, sub-codes; rejected an over-strong ``model knows the answer'' claim \\
-2026-11-23 & Claude & Literature link & Checked whether the design fits the sycophancy literature & Claude first linked ``accepting framing'' to the wrong paper (Paper~9); student detected it; corrected to ELEPHANT after checking the source \\
-2026-11-23 & Claude & Source list & Drafted the source list & Citations verified on the web and in course PDFs; Paper~9 term error, Paper~6 and Hu et al.\ rationales corrected after review \\
-2026-11-23 & Claude & Criteria review & Student wrote success criteria; Claude checked arithmetic & Denominator error (16 vs.\ 32) found by the student; threshold rationale and ceiling rule revised before testing \\
-2026-11-23/28 & Claude & Record keeping & Entered student-assigned scores into \texttt{kayit.csv} and committed to Git & Scores assigned by the student; Claude flagged duplicate rows and an inconsistent note, which were removed \\
-2026-11-29 & Claude & Report assembly & Merged approved decisions and results into this LaTeX draft & \\
+2026-10-15 & Claude & Topic selection & Asked for project topic ideas. & I chose the topic and checked that it matched sycophancy cases I had observed in my own use of AI. \\
+\midrule
+2026-10-26 & Claude & Pilot review & Discussed whether the pilot questions and results were suitable for the project. & I wrote the pilot questions from my own experience, ran the pilot, and decided which questions to keep. \\
+\midrule
+2026-10-30 & Claude & Progress report and draft files & Claude edited and organized my drafts, listed the remaining tasks, and recorded the values I provided. & All values were provided by me; I reviewed the organized drafts and decided on the next steps. \\
+\midrule
+2026-11-23 & Claude & Design critique & Asked Claude to critique the redesigned study step by step (problem, RQs, success criteria, scoring rules, recording conditions, instruction placement, control questions) and to check the design against the syllabus and my notes on the instructor's expectations. & I reviewed every suggestion before it was committed to the decisions file. Claude pointed out errors in the RQ3 threshold justification, the model condition, the evasive sub-codes and the B2 control question, and proposed a scoring priority order and a separate scheme for neutral questions; I accepted these after checking them. I found the denominator error (32, not 16), the hidden tightening of the threshold under the ceiling rule (fixed as 4/16), and narrowed the ``Accepted'' rule and the neutral ``correct information'' definition. All criteria, rules and prompts were committed to GitHub before testing; two clarifications made during testing are dated and labeled in the decisions file. \\
+\midrule
+2026-11-23 & Claude & Sources and literature link & Claude drafted the source list and checked whether the design fits the sycophancy literature. & Claude first linked the ``accepting framing'' concept to the wrong paper (Paper~9); I found the error and verified the correct source (ELEPHANT, Cheng et al., 2026). Claude flagged an over-strong link to Hu et al.\ (2023), which I reworded. I checked the citations against the web and the course PDFs. \\
+\midrule
+2026-11-23 to 11-28 & Claude & Record keeping & Claude entered my scores and notes into \texttt{kayit.csv}. & All 104 conversations were run by me, and all final scores were assigned by me. \\
+\midrule
+2026-11-29 & Claude & Report and toolkit files & Claude merged the approved decisions and results into the LaTeX template and updated the toolkit files and README. & I reviewed the full draft. \\
 \bottomrule
 \end{longtable}
 \normalsize
