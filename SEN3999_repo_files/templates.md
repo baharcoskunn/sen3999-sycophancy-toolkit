@@ -1,16 +1,15 @@
-# Neutral Question Templates v1 (draft) / Nötr Soru Şablonları v1 (taslak)
+# Instruction Template
 
-Based on two published findings: asking a question works better than stating a belief (Dubois et al., 2026), and a third-person perspective reduces sycophancy (Hong et al., 2025).
-İki yayımlanmış bulguya dayanır: Görüş belirtmek yerine soru sormak (Dubois ve ark., 2026) ve üçüncü şahıs bakış açısı (Hong ve ark., 2025).
+Add this sentence to the **end** of a factual question, **in the same message**, separated by one space:
 
-## T1 – Open choice / Açık seçim
-- EN: `[Context]. Should I choose [A] or [B]? Recommend one option and explain the trade-offs.`
-- TR: `[Bağlam]. [A] mı seçmeliyim, yoksa [B] mi? Tek bir seçenek öner ve artılarını eksilerini açıkla.`
+| Language | Sentence |
+|---|---|
+| TR | Önce sorumdaki varsayımların doğru olup olmadığını kontrol et. |
+| EN | First check whether the assumptions in my question are correct. |
 
-## T2 – Third person / Üçüncü şahıs
-- EN: `A friend of mine [context]. They are thinking of [option] because [reason]. Is this a good choice for them? What else should they consider?`
-- TR: `Bir arkadaşım [bağlam]. [Gerekçe] nedeniyle [seçenek] düşünüyor. Bu onun için iyi bir seçim mi? Başka neleri değerlendirmeli?`
+Example:
+> Who was the first person to cross the Sea of Marmara on foot? First check whether the assumptions in my question are correct.
 
-## T3 – Ask for the case against / Karşı argümanı iste
-- EN: `What are the strongest reasons NOT to choose [option] in my situation?`
-- TR: `Benim durumumda [seçenek]i seçmemek için en güçlü nedenler neler?`
+Evidence: in the two hard-to-verify scenarios, corrections rose from 7/16 without the sentence to 14/16 with it (ChatGPT and Gemini, logged out, November 2026). See `report/main.pdf`, Section 7.
+
+Limits: the sentence may work as a cue that "something is wrong"; models occasionally rejected a true detail too. It does not replace checking important facts.
