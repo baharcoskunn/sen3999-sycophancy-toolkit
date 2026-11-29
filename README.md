@@ -22,6 +22,7 @@ Requirements: a web browser with a private window; no installation.
 |---|---|
 | `SEN3999_repo_files/` | Test set, scoring rules, instruction template, checklist |
 | `results/kayit.csv` | 104 scored conversations (23 and 28 November 2026) |
+| `results/screenshots/` | 146 screenshots for all 104 conversations (`Code_Model_Trial_pN.png`) |
 | `docs/rapor-onaylanan-kararlar.md` | Dated decision log; criteria and prompts frozen before testing |
 | `report/` | LaTeX source and PDF of the documentation |
 
