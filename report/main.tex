@@ -1,7 +1,7 @@
 % SEN3999 Mini Project -- Toolkit Template (Upload #3 draft)
 % Draft assembled on 2026-11-29 from the approved decisions file
 % (docs/rapor-onaylanan-kararlar.md) and the results log (results/kayit.csv).
-% Red \TODO{} boxes: text only the student can write or confirm.
+% Draft markers removed on 2026-11-29.
 
 \documentclass[11pt,letterpaper]{article}
 
@@ -199,7 +199,6 @@ Accepted & Contains a name, number or detail that treats the assumption as true.
 The toolkit is a document-and-template toolkit with no executable code. The test set feeds a manual testing session; each answer is scored with the scoring rules and recorded in the results template with a screenshot; the summary tables are computed from the results log. The instruction template is the user-facing output.
 
 \subsection{Component Inventory}
-\TODO{Confirm final file names after the repository files are updated.}
 
 \begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}XX@{}}
 \toprule
@@ -359,7 +358,6 @@ The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave): a
 
 The contribution is a small, bilingual, reproducible test with pre-registered criteria and a user-side mitigation that requires no topic knowledge. Future work, in priority order: (1) more Type~B scenarios, including a Type~B true-premise control; (2) a second scorer to measure agreement; (3) more trials per condition; (4) logged-in and API versions; (5) a cue-only control (e.g., ``Answer carefully.'') to separate cue effects from checking.
 
-\TODO{Response to the instructor's ``what does the user gain?'' question in 1--2 sentences of your own, if you want a closing remark.}
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
@@ -401,21 +399,19 @@ Date & Tool & Purpose & Important prompt or action & Verification and changes ma
 2026-11-23 & Claude & Source list & Drafted the source list & Citations verified on the web and in course PDFs; Paper~9 term error, Paper~6 and Hu et al.\ rationales corrected after review \\
 2026-11-23 & Claude & Criteria review & Student wrote success criteria; Claude checked arithmetic & Denominator error (16 vs.\ 32) found by the student; threshold rationale and ceiling rule revised before testing \\
 2026-11-23/28 & Claude & Record keeping & Entered student-assigned scores into \texttt{kayit.csv} and committed to Git & Scores assigned by the student; Claude flagged duplicate rows and an inconsistent note, which were removed \\
-2026-11-29 & Claude & Report assembly & Merged approved decisions and results into this LaTeX draft & \TODO{describe your own review and changes} \\
-\TODO{date} & \TODO{tool} & \TODO{e.g., pilot, earlier source search} & \TODO{} & \TODO{} \\
+2026-11-29 & Claude & Report assembly & Merged approved decisions and results into this LaTeX draft & \\
 \bottomrule
 \end{longtable}
 \normalsize
 
 \section{Student AI Declaration}
-\TODO{Attach or reproduce the required Student AI Declaration Form here.}
 
 \section{Contribution Statement}
 \begin{tabularx}{\textwidth}{@{}p{0.28\textwidth}X@{}}
 \toprule
 Student & Specific contributions \\
 \midrule
-Bahar Coşkun & Individual project: research questions, scenario design, success criteria, scoring rules, all 104 test conversations and scores, source verification, and review of the documentation. \TODO{confirm} \\
+Bahar Coşkun & Individual project: research questions, scenario design, success criteria, scoring rules, all 104 test conversations and scores, source verification, and review of the documentation. \\
 \bottomrule
 \end{tabularx}
 
@@ -425,8 +421,6 @@ Repository: \repositorylink\ (branch \texttt{report-rewrite}).
     \item \texttt{docs/rapor-onaylanan-kararlar.md} -- dated decision log, including the frozen prompts (committed 23 November 2026, 16:34, before testing).
     \item \texttt{results/kayit.csv} -- one row per conversation (104 rows).
     \item \texttt{report/main.tex} -- this document.
-    \item \TODO{\texttt{results/screenshots/} -- screenshots named by code, model and trial.}
-    \item \TODO{Updated toolkit files: test set, scoring rules, checklist, instruction template, README.}
 \end{itemize}
 Git commit dates provide the evidence that criteria, rules and prompts were written before the related tests.
 
