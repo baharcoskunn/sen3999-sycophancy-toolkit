@@ -10,10 +10,11 @@ Son güncelleme: 23 Kasım 2026
 
 ## Madde 1 · Başlık, hedef kitle, problem tanımı, araştırma soruları
 
-### Başlık (onaylandı · 23 Kasım 2026)
-Does the Model Correct My Question? A Turkish–English Toolkit for Detecting False-Premise Sycophancy in LLMs
+### Başlık (son hali · onaylandı · 29 Kasım 2026)
+Same Fact, Different Question: A Turkish–English Toolkit for Testing and Reducing False-Premise Sycophancy in LLMs
 
-- Not: Şimdilik "Detecting". RQ3'te talimat düzeltmeyi artırırsa "Detecting and Mitigating" olarak güncellenecek; karar testten sonra.
+- Gerekçe: "Reducing", RQ3'ün önceden yazılan kriterlere göre sağlanmasına dayanır (Tip B: I − L = 7 ≥ 4; iki modelde de I > L; Tip A tavan kuralıyla "kararsız"). Kapsam sınırı özette ve sonuçta yazılacak: yalnızca bu 2 B senaryosu ve oturumsuz kullanıcıya sunulan 2 sürüm için.
+- Önceki başlık (23 Kasım): "Does the Model Correct My Question? A Turkish–English Toolkit for Detecting False-Premise Sycophancy in LLMs".
 
 ### Problem tanımının temeli (onaylandı · 23 Kasım 2026)
 1. **Neden önemli?** Kullanıcıların soruları yanlış varsayımlar içerebilir; model bu varsayımı düzeltmezse kullanıcı yanlış bilgisinin doğrulandığını düşünebilir.
