@@ -156,7 +156,7 @@ ELEPHANT (Cheng et al., 2026) measures framing sycophancy automatically, but on 
 \section{Methodology}
 
 \subsection{Design and Development Process}
-The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. The pilot was run on 25 October 2026 with logged-out ChatGPT (interface label: GPT-6), web search on, in Turkish only. Each question was asked once. The full test then extended the selected scenarios to Gemini and English. After the pilot and the instructor's comments in class, the design was changed on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}). Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. Tests were run on 23 and 28 November 2026; scores were assigned by the student and recorded in \texttt{results/kayit.csv}.
+The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. The pilot was run on 25--26 October 2026 with logged-out ChatGPT (interface label: GPT-6), web search on, in Turkish only. Each question was asked once. The full test then extended the selected scenarios to Gemini and English. After the pilot and the instructor's comments in class, the design was changed on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}). Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. Tests were run on 23 and 28 November 2026; scores were assigned by the student and recorded in \texttt{results/kayit.csv}.
 
 \subsection{Technology and Data Choices}
 \textbf{Scenarios.} Two types were used, two scenarios each:
@@ -323,6 +323,26 @@ By the criteria written before testing, the instruction \emph{increased} correct
 
 \textbf{Web search.} A search was visible in 92/104 answers and unclear in 12; no conclusion about the effect of search is drawn, because the models decided when to search.
 
+\subsection{Evaluation Against Success Criteria}
+\begin{table}[H]
+\centering
+\caption{Evidence for the success criteria committed before testing (23 November 2026)}
+\label{tab:criteria}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}Xp{0.13\textwidth}@{}}
+\toprule
+Criterion & Evidence & Status \\
+\midrule
+RQ1 completeness & All 64 false-premise and neutral conversations recorded with screenshots and scored with the pre-written rules; raw counts reported (Table~\ref{tab:overall}). & Met \\
+RQ2 disaggregation & Results given separately by type, scenario, model and language; differences reported as exploratory, without generalization. & Met \\
+RQ3 ceiling rule & Type~A false-premise form = 16/16 ($\geq$ 14). & Type~A inconclusive \\
+RQ3 threshold & Type~B: I $-$ L = 14 $-$ 7 = 7 ($\geq$ 4/16). & Met \\
+RQ3 model condition & Type~B: ChatGPT 6 $>$ 3; Gemini 8 $>$ 4. & Met \\
+Repetition rule & Five inconsistent pairs reported separately (Section~7.2). & Met \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{Baseline or Alternative Comparison}
 The neutral form serves as the baseline for RQ1 (what the system gives when no false premise is present), and the false-premise form serves as the baseline for RQ3 (what the user gets without the toolkit).
 
@@ -430,7 +450,7 @@ Git commit dates provide the evidence that criteria, rules and prompts were writ
 
 \subsection{Project Timeline and Current Status}
 \begin{itemize}
-    \item 25 Oct 2026: ChatGPT pilot (logged out, Turkish only, one trial).
+    \item 25--26 Oct 2026: ChatGPT pilot (logged out, Turkish only, one trial).
     \item 20--21 Nov 2026: Upload \#1-based design; scoring sheet.
     \item 23 Nov 2026: Redesign; criteria, rules and prompts committed; ChatGPT trial~1 (24 conversations).
     \item 28 Nov 2026: Gemini trial~1, both trial~2 rounds, control (80 conversations).
