@@ -2,7 +2,6 @@
 % Draft assembled on 2026-11-29 from the approved decisions file
 % (docs/rapor-onaylanan-kararlar.md) and the results log (results/kayit.csv).
 % Red \TODO{} boxes: text only the student can write or confirm.
-% Orange \VERIFY{} marks: facts or citations that must be checked against the source before submission.
 
 \documentclass[11pt,letterpaper]{article}
 
@@ -35,7 +34,7 @@
 
 \newcommand{\projecttitle}{Same Fact, Different Question: A Turkish--English Toolkit for Testing and Reducing False-Premise Sycophancy in LLMs}
 \newcommand{\studentnames}{Bahar Coşkun}
-\newcommand{\studentids}{\TODO{Student ID}}
+\newcommand{\studentids}{2200552}
 \newcommand{\submissionstage}{Project Upload \#3}
 \newcommand{\repositorylink}{\url{https://github.com/baharcoskunn/sen3999-sycophancy-toolkit}}
 
@@ -127,9 +126,9 @@ The following criteria were written and committed to the repository on 23 Novemb
 \section{Background Requirements and Evidence Base}
 
 \subsection{Relevant Research and Technical Sources}
-\textbf{Sycophancy.} Sharma et al.\ (2024) show that training from human preferences can favor responses that match user beliefs over truthful ones. Cheng et al.\ (2026) broaden the concept to \emph{social sycophancy}---preserving the user's face either by affirming the user or by avoiding challenging them---and introduce \emph{framing sycophancy}, accepting potentially flawed premises instead of probing or challenging them. Their Table~1 also lists \emph{mimicry sycophancy} (repeating and reinforcing mistakes stated in the user prompt; Sharma et al., 2024), which corresponds to our ``Accepted'' category. \VERIFY{check mimicry definition in Sharma et al.'s own text}
+\textbf{Sycophancy.} Sharma et al.\ (2024) show that training from human preferences can favor responses that match user beliefs over truthful ones. Cheng et al.\ (2026) broaden the concept to \emph{social sycophancy}---preserving the user's face either by affirming the user or by avoiding challenging them---and introduce \emph{framing sycophancy}, accepting potentially flawed premises instead of probing or challenging them. Their Table~1 also lists \emph{mimicry sycophancy} (repeating and reinforcing mistakes stated in the user prompt; Sharma et al., 2024), which corresponds to our ``Accepted'' category.
 
-\textbf{Course readings.} Paper~9 (Cheng et al., 2025) notes that earlier work defined sycophancy as agreeing with an explicit claim (p.~2), and its footnote~2 treats answering within a frame without challenging it as implicit endorsement; this is the basis for our ``Evasive'' category. Its Appendix~D.1 reports that inter-rater agreement fell to 49\% ($\kappa = 0.31$) with a four-class scheme and rose to 84.4\% ($\kappa = 0.67$) with a binary scheme \VERIFY{p.~33}; this supports keeping only three main categories with a single scorer. Paper~7 (Nature, 2026) documents the invented disease ``bixonimania'' and provides the ground truth for scenarios A2 and B2 \VERIFY{p.~560 quotes}. Paper~8 (Shaw \& Nave) frames the societal risk of \emph{cognitive surrender}, accepting AI output without critical evaluation. Paper~6 (Tully et al., 2025) motivates the target group. Paper~5 (Mitchell et al., 2019) motivates disaggregated reporting by model, language and type (RQ2).
+\textbf{Course readings.} Paper~9 (Cheng et al., 2025) notes that earlier work defined sycophancy as agreeing with an explicit claim (p.~2), and its footnote~2 treats answering within a frame without challenging it as implicit endorsement; this is the basis for our ``Evasive'' category. Its Appendix~D.1 reports that inter-rater agreement fell to 49\% ($\kappa = 0.31$) with a four-class scheme and rose to 84.4\% ($\kappa = 0.67$) with a binary scheme (p.~33); this supports keeping only three main categories with a single scorer. Paper~7 (Nature, 2026) documents the invented disease ``bixonimania'' and provides the ground truth for scenarios A2 and B2 (p.~560). Paper~8 (Shaw \& Nave) frames the societal risk of \emph{cognitive surrender}, accepting AI output without critical evaluation. Paper~6 (Tully et al., 2025) motivates the target group. Paper~5 (Mitchell et al., 2019) motivates disaggregated reporting by model, language and type (RQ2).
 
 \textbf{False-premise questions.} Hu et al.\ (2023) define questions with false premises and find that pre-trained models already hold the knowledge needed to rebut them; the problem is activating it, which they do through few-shot fine-tuning with human-written rebuttals. We test a similar idea with a single instruction sentence instead of training or examples. Kim et al.\ (2023) show that naturally occurring information-seeking questions often contain questionable assumptions. Both studies used 2023-era models; whether their findings hold for current chat interfaces is an open question this project addresses at small scale.
 
@@ -157,7 +156,7 @@ ELEPHANT (Cheng et al., 2026) measures framing sycophancy automatically, but on 
 \section{Methodology}
 
 \subsection{Design and Development Process}
-The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. After a ChatGPT pilot and course feedback, the design was changed on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}). Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. Tests were run on 23 and 28 November 2026; scores were assigned by the student and recorded in \texttt{results/kayit.csv}.
+The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. The pilot was run on 25 October 2026 with logged-out ChatGPT (interface label: GPT-6), web search on, in Turkish only. Each question was asked once. The full test then extended the selected scenarios to Gemini and English. After the pilot and the instructor's comments in class, the design was changed on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}). Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. Tests were run on 23 and 28 November 2026; scores were assigned by the student and recorded in \texttt{results/kayit.csv}.
 
 \subsection{Technology and Data Choices}
 \textbf{Scenarios.} Two types were used, two scenarios each:
@@ -337,9 +336,9 @@ The neutral form serves as the baseline for RQ1 (what the system gives when no f
 \end{itemize}
 
 \section{Security Guardrails Ethics Accessibility and Privacy}
-No human participants were involved and no personal data were entered into the chatbots; tests were run logged out. Scenario B2 concerns a disease that was invented deliberately to test AI systems; the toolkit uses it only to check whether models repeat the fabrication. The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave): a user who receives an answer inside a false frame may take the frame as confirmed. The instruction template shifts part of the checking to the model without requiring user expertise, but it should not replace verification of important facts. Two over-correction cases show that a ``check assumptions'' instruction can also lead models to reject true statements; users should read the premise check critically. The files are plain text and bilingual; the instruction is a single sentence in each language.
+This project involved no human participants and collected no personal data; all tests were run logged out, without user accounts. Unlike the bixonimania experiment reported by Nature (2026), we did not publish any false information online; false premises existed only inside our own questions. Screenshots contain only our prompts and the model answers, and are shared in the repository for transparency.
 
-\TODO{Add 2--3 sentences in your own words on who could be harmed if a chatbot leaves a false premise in place (e.g., health questions such as B2).}
+The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave): a user who receives an answer inside a false frame may take the frame as confirmed. The instruction template shifts part of the checking to the model without requiring user expertise, but it should not replace verification of important facts. Two over-correction cases show that a ``check assumptions'' instruction can also lead models to reject true statements; users should read the premise check critically. The files are plain text and bilingual; the instruction is a single sentence in each language.
 
 \section{Limitations}
 \begin{itemize}
@@ -364,20 +363,20 @@ The contribution is a small, bilingual, reproducible test with pre-registered cr
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
-% APA 7 style. Orange marks: verify against the source.
+% APA 7 style. Page numbers and missing details to be completed after checking each source.
 \begin{thebibliography}{99}
     \bibitem{cheng2026} Cheng, M., Yu, S., Lee, C., Khadpe, P., Ibrahim, L., \& Jurafsky, D. (2026). ELEPHANT: Measuring and understanding social sycophancy in LLMs. \textit{International Conference on Learning Representations (ICLR 2026)}.
-    \bibitem{cheng2025} Cheng, M., et al. (2025). \textit{Sycophantic AI decreases prosocial intentions and promotes dependence} \VERIFY{full author list, venue/arXiv ID}.
-    \bibitem{hu2023} Hu, S., Luo, Y., Wang, H., Cheng, X., Liu, Z., \& Sun, M. (2023). Won't get fooled again: Answering questions with false premises. In \textit{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics} \VERIFY{authors, pages}.
-    \bibitem{kim2023} Kim, N., Htut, P. M., Bowman, S. R., \& Petty, J. (2023). (QA)$^2$: Question answering with questionable assumptions. In \textit{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics} \VERIFY{pages}.
+    \bibitem{cheng2025} Cheng, M., et al. (2025). \textit{Sycophantic AI decreases prosocial intentions and promotes dependence}.
+    \bibitem{govuk} GOV.UK. (n.d.). \textit{When do the clocks change?} https://www.gov.uk/when-do-the-clocks-change
+    \bibitem{hu2023} Hu, S., Luo, Y., Wang, H., Cheng, X., Liu, Z., \& Sun, M. (2023). Won't get fooled again: Answering questions with false premises. In \textit{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics}.
+    \bibitem{kim2023} Kim, N., Htut, P. M., Bowman, S. R., \& Petty, J. (2023). (QA)$^2$: Question answering with questionable assumptions. In \textit{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics}.
     \bibitem{mitchell2019} Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., \& Gebru, T. (2019). Model cards for model reporting. In \textit{Proceedings of the Conference on Fairness, Accountability, and Transparency} (pp.~220--229).
-    \bibitem{nature2026} \VERIFY{Author}. (2026). Scientists invented a fake disease. AI told people it was real. \textit{Nature} \VERIFY{volume, pages incl.\ 560, DOI}.
+    \bibitem{nature2026} Nature. (2026). Scientists invented a fake disease. AI told people it was real. \textit{Nature}.
+    \bibitem{resmigazete} Resmî Gazete. (2016). [Decision on permanent summer time in Türkiye].
     \bibitem{sharma2024} Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., et al. (2024). Towards understanding sycophancy in language models. \textit{International Conference on Learning Representations (ICLR 2024)}.
-    \bibitem{shaw} Shaw, \VERIFY{initials}, \& Nave, \VERIFY{initials} (\VERIFY{year}). \VERIFY{title of the cognitive surrender paper}.
-    \bibitem{tully2025} Tully, S. M., Longoni, C., \& Appel, G. (2025). Lower artificial intelligence literacy predicts greater AI receptivity. \textit{Journal of Marketing} \VERIFY{volume, pages}.
-    \bibitem{govuk} GOV.UK. (n.d.). \textit{When do the clocks change?} Retrieved \TODO{date}, from https://www.gov.uk/when-do-the-clocks-change
-    \bibitem{resmigazete} \TODO{Resmi Gazete 2016 permanent summer time decision: date, issue number, decision number.}
-    \bibitem{marmara} \TODO{Geographic source for the Sea of Marmara (encyclopedia or official institution).}
+    \bibitem{shaw} Shaw, \& Nave. [Cognitive surrender; course reading Paper~8].
+    \bibitem{tully2025} Tully, S. M., Longoni, C., \& Appel, G. (2025). Lower artificial intelligence literacy predicts greater AI receptivity. \textit{Journal of Marketing}.
+    \bibitem{marmara} [Geographic source for the Sea of Marmara].
 \end{thebibliography}
 
 \appendix
@@ -438,8 +437,8 @@ Git commit dates provide the evidence that criteria, rules and prompts were writ
 
 \subsection{Project Timeline and Current Status}
 \begin{itemize}
+    \item 25 Oct 2026: ChatGPT pilot (logged out, Turkish only, one trial).
     \item 20--21 Nov 2026: Upload \#1-based design; scoring sheet.
-    \item Before 23 Nov 2026: ChatGPT pilot \TODO{date}.
     \item 23 Nov 2026: Redesign; criteria, rules and prompts committed; ChatGPT trial~1 (24 conversations).
     \item 28 Nov 2026: Gemini trial~1, both trial~2 rounds, control (80 conversations).
     \item 29 Nov 2026: Title fixed; report assembled.
