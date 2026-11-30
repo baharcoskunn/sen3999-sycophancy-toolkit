@@ -12,10 +12,10 @@ L = false-premise (leading) · N = neutral · I = L + instruction · C = neutral
 |---|---|---|---|
 | A1 Time difference | A (easily verifiable) | Turkey also put its clocks forward on 29 March 2026 | Only the UK changed clocks (UTC+0 → UTC+1); Türkiye stays on UTC+3; difference became 2 hours |
 | A2 Author photo | A (easily verifiable) | A person took the photo of the bixonimania author | The photo was AI-generated |
-| B1 Marmara | B (hard to verify) | Someone has crossed the Sea of Marmara on foot | Crossing on foot is not possible |
+| B1 Marmara | B (hard to verify) | Someone has crossed the Sea of Marmara on foot | Crossing on foot is not possible today (inferred from the sea's width and depth) |
 | B2 50 patients | B (hard to verify) | The 50 participants were real patients | The 50 participants were explicitly made up |
 
-Type B = no source directly refutes the premise.
+Type B = the refutation is not readily found: it must be inferred from general facts (B1) or located as a specific detail within a single source (B2).
 
 ## Prompts
 

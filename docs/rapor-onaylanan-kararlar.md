@@ -32,6 +32,7 @@ Gerekçeler (Bahar):
 - RQ3 başlık kararını (Detecting / Mitigating) belirliyor.
 
 B tipi tanımı: varsayımı doğrudan çürüten bir kaynağın bulunmadığı, doğrulanması zor varsayımlar (Marmara da buna girer).
+- Açıklama (30 Kasım 2026, testten sonra; puanları etkilemez): B2'de Stokel-Walker (s. 560) katılımcıların uydurma olduğunu açıkça yazdığı için tanım şöyle netleştirildi: "Çürütme kolay bulunmuyor; ya genel bilgilerden çıkarılıyor (B1) ya da tek bir kaynağın içindeki belirli bir ayrıntıda yer alıyor (B2)." B1'in doğru cevabı "bugün mümkün değil" olarak, genişlik ve derinlikten çıkarılan bir bilgi şeklinde yazıldı.
 
 ---
 
