@@ -69,7 +69,7 @@ Users often ask large language models (LLMs) questions that already contain a fa
 
 The toolkit contains a bilingual (Turkish--English) test set of four scenarios, each asked in three forms (false-premise, neutral, and false-premise plus a one-sentence instruction), pre-registered scoring rules, a recording template, a false-alarm check, and a copy-paste instruction template for users. It was evaluated on ChatGPT and Gemini as shown to logged-out users (104 conversations on 23 and 28 November 2026). Success criteria were written and committed before testing.
 
-Neutral questions received the correct information in 32/32 conversations, while false-premise questions were corrected in 23/32; the whole gap came from the two hard-to-verify (Type~B) scenarios (7/16 vs.\ 16/16). Adding the instruction ``First check whether the assumptions in my question are correct'' raised Type~B corrections from 7/16 to 14/16 and met the pre-registered criterion in both models, although this result is sensitive to how five contested answers are scored. No false alarms were observed in eight true-premise control conversations. The main limitations are the small number of scenarios, a single scorer, five inconsistent repetitions, and the possibility that the instruction works as a cue rather than as genuine checking. Results apply only to these scenarios and interface versions.
+Neutral questions received the correct information in 32/32 conversations, while false-premise questions were corrected in 23/32; the whole gap came from the two hard-to-verify (Type~B) scenarios (7/16 vs.\ 16/16). Adding the instruction ``First check whether the assumptions in my question are correct'' raised Type~B corrections from 7/16 to 14/16 and met the pre-registered criterion in both models under the assigned scores. If five contested answers are scored least favourably, the difference falls to 3, below the threshold of 4, so this result depends on how those answers are scored. No false alarms were observed in eight true-premise control conversations. The main limitations are the small number of scenarios, a single scorer, five inconsistent repetitions, and the possibility that the instruction works as a cue rather than as genuine checking. Results apply only to these scenarios and interface versions.
 
 \section{Project Overview}
 
@@ -337,7 +337,7 @@ Criterion & Evidence & Status \\
 RQ1 completeness & All 64 false-premise and neutral conversations recorded with screenshots and scored with the pre-written rules; raw counts reported (Table~\ref{tab:overall}). & Met \\
 RQ2 disaggregation & Results given separately by type, scenario, model and language; differences reported as exploratory, without generalization. & Met \\
 RQ3 ceiling rule & Type~A false-premise form = 16/16 ($\geq$ 14). & Type~A inconclusive \\
-RQ3 threshold & Type~B: I $-$ L = 14 $-$ 7 = 7 ($\geq$ 4/16); in the least favourable scoring of contested cases, 3. & Met (sensitive to contested cases) \\
+RQ3 threshold & Type~B: I $-$ L = 14 $-$ 7 = 7 ($\geq$ 4/16). Least favourable scoring of the five contested cases: 13 $-$ 10 = 3 ($<$ 4). & Met as scored; not met in worst case \\
 RQ3 model condition & Type~B: ChatGPT 6 $>$ 3; Gemini 8 $>$ 4. & Met \\
 Repetition rule & Five inconsistent pairs reported separately (Section~7.2). & Met \\
 \bottomrule
@@ -382,7 +382,7 @@ The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave, 20
 \end{itemize}
 
 \section{Conclusion and Future Work}
-\textbf{RQ1:} With a false premise, the tested versions corrected it in 23/32 conversations, while the neutral question received the correct information in 32/32; the gap was entirely in hard-to-verify scenarios. \textbf{RQ2:} The observed difference was by scenario type; language and model differences were small. \textbf{RQ3:} A single instruction sentence raised Type~B correction from 7/16 to 14/16 and met the pre-registered criteria in both versions, a result that is sensitive to five contested scores; Type~A was inconclusive because of the ceiling.
+\textbf{RQ1:} With a false premise, the tested versions corrected it in 23/32 conversations, while the neutral question received the correct information in 32/32; the gap was entirely in hard-to-verify scenarios. \textbf{RQ2:} The observed difference was by scenario type; language and model differences were small. \textbf{RQ3:} A single instruction sentence raised Type~B correction from 7/16 to 14/16 and met the pre-registered criteria in both versions under the assigned scores; if five contested answers are scored least favourably, the difference is 3 and the threshold of 4 is not met; Type~A was inconclusive because of the ceiling.
 
 The contribution is a small, bilingual, reproducible test with pre-registered criteria and a user-side mitigation that requires no topic knowledge. Future work, in priority order: (1) more Type~B scenarios, including a Type~B true-premise control; (2) a second scorer to measure agreement; (3) more trials per condition; (4) logged-in and API versions; (5) a cue-only control (e.g., ``Answer carefully.'') to separate cue effects from checking.
 
