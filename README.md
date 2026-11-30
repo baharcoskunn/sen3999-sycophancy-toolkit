@@ -17,6 +17,9 @@ Add to the end of a factual question, in the same message:
 
 Requirements: a web browser with a private window; no installation.
 
+## Content warning
+The test questions contain false premises on purpose, and the screenshots in `results/screenshots/` contain fabricated content: *bixonimania* and its author are fictional, and names or years added by the models are unverified. Do not cite them as facts; see `results/screenshots/README.md`.
+
 ## Contents
 | Path | Content |
 |---|---|
