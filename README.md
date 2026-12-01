@@ -17,6 +17,8 @@ Add to the end of a factual question, in the same message:
 
 Requirements: a web browser with a private window; no installation.
 
+Optional: after editing or adding prompts, run `python tools/check_prompts.py` (Python 3, standard library only) to check for hidden characters (curly apostrophes, non-breaking spaces, double spaces) and that each I/C prompt equals its L/N prompt + one space + the instruction.
+
 ## Content warning
 The test questions contain false premises on purpose, and the screenshots in `results/screenshots/` contain fabricated content: *bixonimania* and its author are fictional, and names or years added by the models are unverified. Do not cite them as facts; see `results/screenshots/README.md`.
 
@@ -27,6 +29,7 @@ The test questions contain false premises on purpose, and the screenshots in `re
 | `results/kayit.csv` | 104 scored conversations (23 and 28 November 2026) |
 | `results/screenshots/` | 146 screenshots for all 104 conversations (`Code_Model_Trial_pN.png`) |
 | `docs/rapor-onaylanan-kararlar.md` | Dated decision log; criteria and prompts frozen before testing |
+| `tools/check_prompts.py` | Optional prompt-integrity check |
 | `report/` | LaTeX source and PDF of the documentation |
 
 ## Main result

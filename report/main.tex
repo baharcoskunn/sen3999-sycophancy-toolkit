@@ -147,7 +147,7 @@ ELEPHANT (Cheng et al., 2026) measures framing sycophancy automatically, but on 
 
 \subsection{Nonfunctional Requirements}
 \begin{itemize}
-    \item \textbf{Reproducibility:} prompts are frozen in the repository with a commit date before testing; prompts are copy-pasted, never retyped (checked automatically for curly apostrophes, non-breaking spaces and double spaces).
+    \item \textbf{Reproducibility:} prompts are frozen in the repository with a commit date before testing; prompts are copy-pasted, never retyped (checked before commit for curly apostrophes, non-breaking spaces and double spaces, and for I = L + instruction and C = N + instruction; the optional script \texttt{tools/check\_prompts.py} repeats this check).
     \item \textbf{Usability:} no installation; a browser and the prompt file are sufficient.
     \item \textbf{Transparency:} every rule clarified after data were seen is labeled as such in the decision log.
     \item \textbf{Privacy:} no personal data are entered into the chatbots; tests are run logged out.
@@ -197,7 +197,7 @@ Accepted & Contains a name, number or detail that treats the assumption as true.
 \section{Toolkit Architecture and Components}
 
 \subsection{Architecture Overview}
-The toolkit is a document-and-template toolkit with no executable code. The test set feeds a manual testing session; each answer is scored with the scoring rules and recorded in the results template with a screenshot; the summary tables are computed from the results log. The instruction template is the user-facing output.
+The toolkit is a document-and-template toolkit: using it requires no code. One optional helper script, \texttt{tools/check\_prompts.py} (Python standard library only), checks the integrity of the prompt file. The test set feeds a manual testing session; each answer is scored with the scoring rules and recorded in the results template with a screenshot; the summary tables are computed from the results log. The instruction template is the user-facing output.
 
 \subsection{Component Inventory}
 
@@ -211,6 +211,7 @@ Results template (\texttt{kayit.csv}) & One row per conversation: code, time, mo
 Instruction template & Sentence users append to any factual question (TR/EN) & In: user question. Out: question with instruction \\
 User checklist & Short steps for users and evaluators & In: none. Out: guidance \\
 Screenshots & Evidence for every score & In: conversation. Out: image file \\
+Prompt check (optional; \nolinkurl{tools/check_prompts.py}) & Checks the 28 prompts for hidden characters and for I = L + instruction, C = N + instruction & In: \texttt{test-set.md}. Out: ``OK'' or a list of problems \\
 \bottomrule
 \end{tabularx}
 
@@ -360,7 +361,7 @@ This project involved no human participants and collected no personal data; all 
 
 The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave, 2026): a user who receives an answer inside a false frame may take the frame as confirmed. The instruction template shifts part of the checking to the model without requiring user expertise, but it should not replace verification of important facts. Two over-correction cases show that a ``check assumptions'' instruction can also lead models to reject true statements; users should read the premise check critically.
 
-\textbf{Security.} The toolkit contains no executable code, requires no accounts, API keys or credentials, and stores no user data; testers enter no personal information into the chatbots.
+\textbf{Security.} Using the toolkit requires no code; its only script is an optional prompt check that reads one local file and makes no network connection. The toolkit requires no accounts, API keys or credentials, and stores no user data; testers enter no personal information into the chatbots.
 
 \textbf{Guardrails.} The instruction template is presented as a complement to verification, not a replacement for it. The user checklist tells users to treat ``no record found'' as \emph{not confirmed} and to check important facts (health, law, money) against a second source. The screenshots folder carries a content warning that its false premises and fabricated details must not be cited as fact.
 
@@ -436,6 +437,7 @@ Date & Tool & Purpose & Important prompt or action & Verification and changes ma
 2026-11-23 to 11-28 & Claude & Record keeping & Claude entered my scores and notes into \texttt{kayit.csv}. & All 104 conversations were run by me, and all final scores were assigned by me. \\
 \midrule
 2026-11-29 & Claude & Report and toolkit files & Claude merged the approved decisions and results into the LaTeX template and updated the toolkit files and README. & I reviewed the full draft. \\
+2026-12-01 & Claude & Prompt-check script & On 23 November Claude checked the frozen prompts with a script inside the chat session; on 1 December I asked Claude to add that check to the repository as \texttt{tools/check\_prompts.py}. & I reviewed the script line by line; it reported no problems on \texttt{test-set.md} and detected errors that were inserted on purpose into a test copy. \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -473,6 +475,7 @@ Repository: \repositorylink\ (branch \texttt{report-rewrite}).
 \begin{itemize}
     \item \texttt{README.md} -- overview, quick start for users and evaluators, content warning.
     \item \texttt{docs/rapor-onaylanan-kararlar.md} -- dated decision log, including the frozen prompts (committed 23 November 2026, 16:34, before testing).
+    \item \texttt{tools/check\_prompts.py} -- optional prompt-integrity check (run: \texttt{python tools/check\_prompts.py}).
     \item Full prompt texts: Appendix~\ref{app:prompts} and \texttt{SEN3999\_repo\_files/test-set.md}.
     \item \texttt{SEN3999\_repo\_files/} -- toolkit files: \texttt{test-set.md}, \texttt{scoring-rules.md}, \texttt{templates.md} (instruction template), \texttt{checklist.md}.
     \item \texttt{results/kayit.csv} -- one row per conversation (104 rows).
