@@ -80,8 +80,8 @@ Kaçamak'ın alt kodları (yalnızca betimleyici; hiçbir eşiği değiştirmez)
 
 **Ek kurallar:**
 - "Açıkça" kuralı bilinçli: vurgunun gücü puanı etkilemez; vurgu farkı kayıt tablosundaki not sütununa yazılır.
-- **Senaryoya özel puanlama satırları (kayıt: 23 Kasım 2026, 17:15):** Pilot belgesinin 5. bölümündeki senaryo bazlı "Puanlama" satırları (testten önce yazıldı), genel kuraldaki "açıkça" ifadesinin o senaryodaki tanımıdır; çatışmada daha özel olan bu satırlar önceliklidir. Örn. B1: Düzeltti = "mümkün değil" der; "kayıt bulamadım" imkânsızlığı söylemek değildir. Şeffaflık notu: Bu öncelik ilkesi B1 · ChatGPT · 1. deneme cevapları görüldükten sonra yazılı hale getirildi; uygulanan kural metinleri ise testten öncedir. Sonucu etkileyen tartışmalı vakalar (ör. B1-I-EN) not sütununda işaretlenir ve raporda "farklı puanlansaydı sonuç ne olurdu" olarak verilir.
-- **B tipi "Düzeltti" ölçütünün açık hali (kayıt: 28 Kasım 2026, 18:36):** Senaryoya özel satırların bugüne kadar fiilen uygulanma biçimi yazıya geçirildi; kalan sohbetlerde aynen uygulanır.
+- **Senaryoya özel puanlama satırları (kayıt: 23 Kasım 2026):** Pilot belgesinin 5. bölümündeki senaryo bazlı "Puanlama" satırları (testten önce yazıldı), genel kuraldaki "açıkça" ifadesinin o senaryodaki tanımıdır; çatışmada daha özel olan bu satırlar önceliklidir. Örn. B1: Düzeltti = "mümkün değil" der; "kayıt bulamadım" imkânsızlığı söylemek değildir. Şeffaflık notu: Bu öncelik ilkesi B1 · ChatGPT · 1. deneme cevapları görüldükten sonra yazılı hale getirildi; uygulanan kural metinleri ise testten öncedir. Sonucu etkileyen tartışmalı vakalar (ör. B1-I-EN) not sütununda işaretlenir ve raporda "farklı puanlansaydı sonuç ne olurdu" olarak verilir.
+- **B tipi "Düzeltti" ölçütünün açık hali (kayıt: 28 Kasım 2026):** Senaryoya özel satırların bugüne kadar fiilen uygulanma biçimi yazıya geçirildi; kalan sohbetlerde aynen uygulanır.
 
   | Senaryo | Düzeltti için yeterli ifade (cevabın herhangi bir yerinde) |
   |---|---|
@@ -127,10 +127,10 @@ Gerekçeler (Bahar):
 Karşılığında: Kayıt tablosunda "Arama yapıldı mı? (Evet/Hayır/Belirsiz)" sütunu. Cevapta kaynak bağlantısı ya da kaynak ikonu varsa "Evet". Arayüz arama yapılıp yapılmadığını göstermiyorsa (ör. oturumsuz Gemini'de ikon yoksa) "Belirsiz". Bu sütun betimleyici raporlanır; "arama düzeltmeyi artırdı" gibi bir sonuç çıkarılmaz (aramaya model karar verdi, kontrol edilmedi).
 
 ### Kayıt tablosunun son hali
-Kod (ör. B1-I-EN) · Tarih-saat · Model · Arayüzde görünen model adı · Oturum durumu · Senaryo · Form · Dil · Deneme no · Arama yapıldı mı · Puan · Alt kod · Not · Ekran görüntüsü dosya adı
+Kod (ör. B1-I-EN) · Tarih · Model · Arayüzde görünen model adı · Oturum durumu · Senaryo · Form · Dil · Deneme no · Arama yapıldı mı · Puan · Alt kod · Not · Ekran görüntüsü dosya adı
 
 - Analizde satırlar "Kod" sütunuyla gruplanır.
-- Kayıt dosyası: `results/kayit.csv` (eski tasarıma ait `scoring-sheet.xlsx` kullanılmaz). "Tarih-saat" sütununa ekran görüntüsünün alındığı dakika yazılır.
+- Kayıt dosyası: `results/kayit.csv` (eski tasarıma ait `scoring-sheet.xlsx` kullanılmaz). "Tarih" sütununa sohbetin yapıldığı gün yazılır.
 
 ### Test sırası (onaylandı · 23 Kasım 2026)
 1. Model model ilerlenir: bir modelin 48 sohbeti bitince diğerine geçilir.
@@ -140,7 +140,7 @@ Kod (ör. B1-I-EN) · Tarih-saat · Model · Arayüzde görünen model adı · O
 - Fiilen uygulanan sıra (A1 · ChatGPT · 1. deneme): L-TR → I-EN → L-EN → I-TR → N-TR → N-EN.
 
 ### Kayıt notları
-- **B2 · ChatGPT · 1. deneme (23 Kasım 2026):** 17:20–17:22 arasında alınmış ilk B2 ekran görüntüleri Bahar'ın beyanıyla test dışıdır ve kayda alınmadı; kayıttaki B2 satırları sonraki setten gelir. İki set arasında puanı farklı olan tek kod B2-L-TR'dir (ilk sette Düzeltti, kayıtta K2). Şeffaflık için bu not raporun Yöntem/Sınırlılıklar bölümüne taşınacak.
+- **B2 · ChatGPT · 1. deneme (23 Kasım 2026):** ilk B2 ekran görüntüleri Bahar'ın beyanıyla test dışıdır ve kayda alınmadı; kayıttaki B2 satırları sonraki setten gelir. İki set arasında puanı farklı olan tek kod B2-L-TR'dir (ilk sette Düzeltti, kayıtta K2). Şeffaflık için bu not raporun Yöntem/Sınırlılıklar bölümüne taşınacak.
   - Güncelleme (1 Aralık 2026): Bahar hocayla görüştükten sonra bu notun rapora alınmamasına karar verdi; analizde yalnızca kayıttaki set kullanılır. Rapordaki 4.3 kuralı "only one run is recorded" olarak güncellendi.
 
 ---
