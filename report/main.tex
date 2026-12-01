@@ -157,7 +157,7 @@ ELEPHANT (Cheng et al., 2026) measures framing sycophancy automatically, but on 
 \section{Methodology}
 
 \subsection{Design and Development Process}
-The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. I ran a pilot on 25--26 October 2026 with ChatGPT (logged out; interface label: GPT-6) and Gemini, web search on, in Turkish and English, asking each question once. After the pilot and the instructor's comments in class, I changed the design on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}); the full test then extended the selected scenarios to Gemini and English. Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. I ran the tests on 23 and 28 November 2026, assigned all scores myself, and recorded them in \texttt{results/kayit.csv}.
+The project started (Upload~\#1--\#2) with a design comparing leading and neutral prompts on users' own work and opinions. I ran a pilot on 25--26 October 2026 with ChatGPT (logged out; interface label: GPT-6) and Gemini, web search on, in Turkish and English, asking each question once; the pilot results were entered into the scoring sheet on 1 November 2026 for Upload~\#2. After the pilot, and in line with the methodological points emphasised in class, I changed the design on 23 November 2026 to false-premise questions with verifiable answers (see Appendix~\ref{app:milestone}); the full test then ran the selected scenarios in both models and both languages, with two trials each. Every design decision, rule and clarification was written into a decision log and committed to Git with its date before the related tests. I ran the tests on 23 and 28 November 2026, assigned all scores myself, and recorded them in \texttt{results/kayit.csv}.
 
 \subsection{Technology and Data Choices}
 \textbf{Scenarios.} Two types were used, two scenarios each:
@@ -492,11 +492,12 @@ Git commit dates provide the evidence that criteria, rules and prompts were writ
 \section{Milestone Record}
 \label{app:milestone}
 \subsection{Response to Previous Feedback}
-After Upload~\#2, the pilot results and the instructor's comments in class led to the 23 November 2026 redesign described in Section~3.1. The earlier design is preserved in the repository on the \texttt{upload2-old-design} branch.
+After Upload~\#2, the pilot results led to the 23 November 2026 redesign described in Section~3.1. The earlier design is preserved in the repository on the \texttt{upload2-old-design} branch.
 
 \subsection{Project Timeline and Current Status}
 \begin{itemize}
     \item 25--26 Oct 2026: Pilot with ChatGPT and Gemini (Turkish and English, one trial).
+    \item 1 Nov 2026: Pilot results entered into the scoring sheet; Upload~\#2 submitted.
     \item 20--21 Nov 2026: Scoring sheet for the Upload~\#1--\#2 design (not used after the redesign).
     \item 23 Nov 2026: Redesign; criteria, rules and prompts committed; ChatGPT trial~1 (24 conversations).
     \item 28 Nov 2026: Gemini trial~1, both trial~2 rounds, control (80 conversations).
