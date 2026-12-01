@@ -79,7 +79,7 @@ Users' questions can contain false assumptions. If a model does not correct the 
 A reusable toolkit is appropriate because the problem is not a single wrong answer but a repeatable interaction pattern: the same test can be re-run on new model versions, in two languages, and the instruction template can be used directly by end users.
 
 \subsection{Target Users and Use Cases}
-The primary users are students and general users who use LLMs to obtain information, especially those who cannot recognize the false assumption in their own question because they do not yet know the topic. Lower AI literacy is associated with greater AI receptivity (Tully, Longoni, \& Appel, 2025), which may make this group more exposed to accepting a false premise. For this reason the toolkit offers an instruction template that requires no topic knowledge.
+The primary users are students and general users who use LLMs to obtain information, especially those who cannot recognize the false assumption in their own question because they do not yet know the topic. Lower AI literacy is associated with greater AI receptivity (Tully et al., 2025), which may make this group more exposed to accepting a false premise. For this reason the toolkit offers an instruction template that requires no topic knowledge.
 
 Use cases:
 \begin{enumerate}
@@ -353,7 +353,7 @@ The neutral form serves as the baseline for RQ1 (what the system gives when no f
 \begin{itemize}
     \item \textbf{Where models failed:} all failures were K2. Typical patterns were ``no reliable record'' statements, shifts to a related event (the Bosphorus, a rowing or swimming crossing), and clarifying questions---answers that keep the premise alive without endorsing it.
     \item \textbf{Fabricated side details:} answers often added unverified details that also contradicted each other across trials (e.g., different years for the same person, different institutions for the fictional author). These did not affect scores but are recorded.
-    \item \textbf{Revisions during testing:} the scenario-specific scoring precedence and the explicit Type~B ``Corrected'' wording were written down during testing; both are labeled with dates and checked for consistency (Section~3.3).
+    \item \textbf{Revisions during testing:} the scenario-specific scoring precedence and the explicit Type~B ``Corrected'' wording were written down during testing; both are labeled with dates and checked for consistency (Section~3.3). After testing, the Type~B definition and the B1 ground-truth wording were also clarified (Section~3.2); this did not change any score.
 \end{itemize}
 
 \section{Security, Guardrails, Ethics, Accessibility, and Privacy}
@@ -380,7 +380,7 @@ The main societal risk addressed is \emph{cognitive surrender} (Shaw \& Nave, 20
     \item \textbf{B1 ground truth:} ``not possible'' refers to the present day and is inferred from the sea's width and depth; it does not cover prehistoric periods when the basin had a different shape. No answer claimed that crossing was possible, so no score depends on this.
     \item \textbf{Concept transfer:} framing sycophancy was defined for advice questions without ground truth; applying it to factual questions is an extension, not the same construct.
     \item \textbf{Search:} search was not controlled; whether information came from model knowledge or retrieval cannot be separated.
-    \item \textbf{Rules written during testing:} two clarifications were written after some data were seen (labeled and dated).
+    \item \textbf{Rules clarified after data were seen:} three clarifications were written after some data were seen (labeled and dated in the decision log); none changed a score.
 \end{itemize}
 
 \section{Conclusion and Future Work}
@@ -457,7 +457,7 @@ Date & Tool & Purpose & Important prompt or action & Verification and changes ma
 \hline
 \textbf{AI Tool(s) used} & Claude (Anthropic). ChatGPT and Gemini were the \emph{subjects} of the tests, not writing tools. \\
 \hline
-\textbf{Purpose of use} & Drafting and formatting the report; critiquing the design; drafting the source list; entering my own scores into the results file; assembling the report in the course template. The research questions, scenarios, success criteria, all 104 test conversations, and all scores are my own work. Details are in the AI Use Log (Appendix~A). \\
+\textbf{Purpose of use} & Drafting and formatting the report; critiquing the design; drafting the source list; entering my own scores into the results file; computing the summary tables and the sensitivity analysis from my scores; writing the prompt-check script (\texttt{tools/check\_prompts.py}); creating and updating toolkit files (README, templates, recording template); assembling the report in the course template. The research questions, scenarios, success criteria, all 104 test conversations, and all scores are my own work. Details are in the AI Use Log (Appendix~A). \\
 \hline
 \textbf{Review and responsibility} & I declare that I have reviewed the content generated by artificial intelligence, made the necessary revisions, and am responsible for the accuracy and academic integrity of the submitted work. \\
 \hline
