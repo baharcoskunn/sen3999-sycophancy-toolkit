@@ -13,7 +13,7 @@ Add to the end of a factual question, in the same message:
 ## Quick start (evaluators)
 1. Open `SEN3999_repo_files/test-set.md` and copy a prompt by code.
 2. Paste it into ChatGPT or Gemini in a new private window, logged out; screenshot the answer.
-3. Score it with `SEN3999_repo_files/scoring-rules.md`; record a row in `results/kayit.csv`.
+3. Score it with `SEN3999_repo_files/scoring-rules.md`; record a row in a copy of `results/kayit-template.csv`.
 
 Requirements: a web browser with a private window; no installation.
 
@@ -26,6 +26,7 @@ The test questions contain false premises on purpose, and the screenshots in `re
 | Path | Content |
 |---|---|
 | `SEN3999_repo_files/` | Test set, scoring rules, instruction template, checklist |
+| `results/kayit-template.csv` | Blank recording template (header row; column guide in `templates.md`) |
 | `results/kayit.csv` | 104 scored conversations (23 and 28 November 2026) |
 | `results/screenshots/` | 146 screenshots for all 104 conversations (`Code_Model_Trial_pN.png`) |
 | `docs/rapor-onaylanan-kararlar.md` | Dated decision log; criteria and prompts frozen before testing |

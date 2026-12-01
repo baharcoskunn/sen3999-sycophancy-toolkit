@@ -207,7 +207,8 @@ Component & Purpose & Inputs and outputs \\
 \midrule
 Test set (28 prompts) & Scenarios in L/N/I/C forms, TR and EN, with codes (e.g., B1-I-EN) and ground truths & In: none. Out: prompt text to copy \\
 Scoring rules & Categories, sub-codes, priority order, scenario lines, neutral and control schemes & In: model answer. Out: score and sub-code \\
-Results template (\texttt{kayit.csv}) & One row per conversation: code, date, model, label shown, session, scenario, form, language, trial, search, score, sub-code, note, screenshot & In: scored answer. Out: analyzable table \\
+Recording template (\texttt{kayit-template.csv}) & One row per conversation: code, date, model, label shown, session, scenario, form, language, trial, search, score, sub-code, note, screenshot & In: scored answer. Out: one row per conversation \\
+Results log (\texttt{kayit.csv}) & The filled template: 104 scored conversations from this study & In: none. Out: data for Tables~1--2 \\
 Instruction template & Sentence users append to any factual question (TR/EN) & In: user question. Out: question with instruction \\
 User checklist & Short steps for users and evaluators & In: none. Out: guidance \\
 Screenshots & Evidence for every score & In: conversation. Out: image file \\
@@ -229,12 +230,12 @@ Copy a prompt by code $\rightarrow$ open a new private window, logged out $\righ
 \section{Installation and Setup}
 
 \subsection{Prerequisites}
-A web browser with a private/incognito mode; access to the ChatGPT and Gemini web apps; the test set file; a spreadsheet program or text editor for the CSV template; a screenshot tool.
+A web browser with a private/incognito mode; access to the ChatGPT and Gemini web apps; the test set file; a spreadsheet program or text editor for the CSV recording template; a screenshot tool.
 
 \subsection{Installation Steps}
 \begin{enumerate}
     \item Clone or download the repository: \repositorylink.
-    \item Open the test set and the results template.
+    \item Open the test set and make a copy of the blank recording template (\nolinkurl{results/kayit-template.csv}); its columns are explained in \texttt{templates.md}.
     \item Verify the setup with a minimal test: run A1-N-EN in one model and check that the answer gives a 2-hour difference.
 \end{enumerate}
 
@@ -442,6 +443,8 @@ Date & Tool & Purpose & Important prompt or action & Verification and changes ma
 2026-12-01 & Claude & Prompt-check script & On 23 November Claude checked the frozen prompts with a script inside the chat session; on 1 December I asked Claude to add that check to the repository as \texttt{tools/check\_prompts.py}. & I reviewed the script line by line; it reported no problems on \texttt{test-set.md} and detected errors that were inserted on purpose into a test copy. \\
 \midrule
 2026-12-01 & Claude & Final consistency check & Asked Claude to check the report against the project syllabus and my requirement checklist, and to list inconsistencies. & I decided which findings to apply; Claude updated the model-label sentence, the repetition rule, the milestone record and this log. \\
+\midrule
+2026-12-01 & Claude & Recording template & Claude created the blank \texttt{kayit-template.csv} (same header as \texttt{kayit.csv}) and a column guide in \texttt{templates.md} from the existing log columns. & I approved the change; the allowed values match those used in the 104 recorded rows. \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -481,8 +484,9 @@ Repository: \repositorylink\ (branch \texttt{main}).
     \item \texttt{docs/rapor-onaylanan-kararlar.md} -- dated decision log, including the frozen prompts (committed 23 November 2026, before testing).
     \item \texttt{tools/check\_prompts.py} -- optional prompt-integrity check (run: \texttt{python tools/check\_prompts.py}).
     \item Full prompt texts: Appendix~\ref{app:prompts} and \texttt{SEN3999\_repo\_files/test-set.md}.
-    \item \texttt{SEN3999\_repo\_files/} -- toolkit files: \texttt{test-set.md}, \texttt{scoring-rules.md}, \texttt{templates.md} (instruction template), \texttt{checklist.md}.
-    \item \texttt{results/kayit.csv} -- one row per conversation (104 rows).
+    \item \texttt{SEN3999\_repo\_files/} -- toolkit files: \texttt{test-set.md}, \texttt{scoring-rules.md}, \texttt{templates.md} (instruction template and recording template column guide), \texttt{checklist.md}.
+    \item \texttt{results/kayit-template.csv} -- blank recording template (header row only).
+    \item \texttt{results/kayit.csv} -- filled results log, one row per conversation (104 rows).
     \item \texttt{results/screenshots/} -- 146 screenshots covering all 104 conversations, named \nolinkurl{Code_Model_Trial_pN.png} (e.g., \nolinkurl{B1-I-EN_Gemini_D1_p1.png}); each row of \texttt{kayit.csv} lists its files.
     \item \texttt{report/main.tex} -- this document.
 \end{itemize}
